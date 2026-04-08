@@ -3,7 +3,7 @@
 > **18 plug-and-play MCP servers for Claude — one install, zero hassle.**
 
 [![PyPI version](https://badge.fury.io/py/mcp-everything.svg)](https://badge.fury.io/py/mcp-everything)
-[![CI](https://github.com/yourusername/mcp-everything/actions/workflows/ci.yml/badge.svg)](https://github.com/yourusername/mcp-everything/actions)
+[![CI](https://github.com/Wellix260/mcp-everything/actions/workflows/ci.yml/badge.svg)](https://github.com/Wellix260/mcp-everything/actions)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -277,7 +277,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for full guidelines.
 - [ ] **Slack** — search messages (via MCP)
 - [ ] Single-file installer script (no Python required)
 
-Have a server you'd love to see? [Open an issue](https://github.com/yourusername/mcp-everything/issues).
+Have a server you'd love to see? [Open an issue](https://github.com/Wellix260/mcp-everything/issues).
 
 ---
 

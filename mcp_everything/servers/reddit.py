@@ -8,7 +8,7 @@ from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("reddit")
 
-HEADERS = {"User-Agent": "mcp-everything/0.1.0 (github.com/yourusername/mcp-everything)"}
+HEADERS = {"User-Agent": "mcp-everything/0.1.0 (github.com/Wellix260/mcp-everything)"}
 
 
 async def _get(url: str, params: dict | None = None) -> dict:

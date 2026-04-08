@@ -20,7 +20,7 @@ Thanks for wanting to contribute! Adding new servers is very welcome, and the ba
 ## Running locally
 
 ```bash
-git clone https://github.com/yourusername/mcp-everything
+git clone https://github.com/Wellix260/mcp-everything
 cd mcp-everything
 pip install -e ".[dev]"
 ```

@@ -96,7 +96,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 
   <p class="text-center text-slate-600 text-xs mt-8">
     Restart Claude Desktop after saving •
-    <a href="https://github.com/yourusername/mcp-everything" class="text-indigo-500 hover:text-indigo-400">GitHub</a>
+    <a href="https://github.com/Wellix260/mcp-everything" class="text-indigo-500 hover:text-indigo-400">GitHub</a>
   </p>
 </div>
 
