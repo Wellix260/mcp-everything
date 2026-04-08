@@ -1,8 +1,9 @@
 # mcp-everything
 
-> **10+ plug-and-play MCP servers for Claude — one install, zero hassle.**
+> **18 plug-and-play MCP servers for Claude — one install, zero hassle.**
 
 [![PyPI version](https://badge.fury.io/py/mcp-everything.svg)](https://badge.fury.io/py/mcp-everything)
+[![CI](https://github.com/yourusername/mcp-everything/actions/workflows/ci.yml/badge.svg)](https://github.com/yourusername/mcp-everything/actions)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -25,15 +26,25 @@ That's it. Claude can now browse Hacker News, search Wikipedia, look up weather,
 | Server | Tools | API Key? | What you can ask Claude |
 |--------|-------|----------|-------------------------|
 | **Hacker News** | 4 | ✅ None | *"What's trending on HN today?"*, *"Search HN for posts about Rust"* |
-| **Wikipedia** | 4 | ✅ None | *"Summarise the Wikipedia article on black holes"*, *"What happened on this day in history?"* |
-| **ArXiv** | 3 | ✅ None | *"Find recent papers on LLM reasoning"*, *"Get the abstract for arxiv 2305.10403"* |
+| **Wikipedia** | 4 | ✅ None | *"Summarise the Wikipedia article on black holes"* |
+| **ArXiv** | 3 | ✅ None | *"Find recent papers on LLM reasoning"* |
 | **Weather** | 2 | ✅ None | *"What's the weather in Tokyo?"*, *"7-day forecast for London"* |
-| **Reddit** | 4 | ✅ None | *"What are the hot posts on r/MachineLearning?"*, *"Search Reddit for Claude MCP"* |
-| **Pokédex** | 3 | ✅ None | *"What are Charizard's stats?"*, *"What's super-effective against Dragon types?"* |
-| **GitHub** | 5 | 🔑 Free token | *"Search GitHub for FastMCP examples"*, *"List open issues in anthropics/anthropic-sdk-python"* |
+| **Reddit** | 4 | ✅ None | *"What are the hot posts on r/MachineLearning?"* |
+| **Pokédex** | 3 | ✅ None | *"What are Charizard's stats?"*, *"What beats Dragon types?"* |
+| **Crypto** | 4 | ✅ None | *"What's Bitcoin's price?"*, *"What crypto is trending today?"* |
+| **Countries** | 3 | ✅ None | *"Tell me about Japan"*, *"Compare Germany and France"* |
+| **Books** | 4 | ✅ None | *"Find books by Ursula Le Guin"*, *"What's trending on Open Library?"* |
+| **Recipes** | 4 | ✅ None | *"Give me a random recipe"*, *"Find pasta recipes"* |
+| **Dictionary** | 2 | ✅ None | *"Define 'ephemeral'"*, *"Synonyms for 'happy'"* |
+| **Translate** | 2 | ✅ None | *"Translate 'good morning' into Japanese"* |
+| **Public Holidays** | 3 | ✅ None | *"What's the next UK public holiday?"* |
+| **GitHub** | 5 | 🔑 Free token | *"Search GitHub for FastMCP examples"* |
 | **News** | 3 | 🔑 Free tier | *"Top tech news today"*, *"Search news for AI regulation"* |
+| **NASA** | 3 | 🔑 Free (or DEMO_KEY) | *"Show me today's Astronomy Picture of the Day"*, *"Any asteroids near Earth?"* |
+| **Movies & TV** | 4 | 🔑 Free (TMDB) | *"What movies are trending?"*, *"Top rated TV shows of all time"* |
+| **YouTube** | 3 | 🔑 Free (Google) | *"Search YouTube for Python tutorials"*, *"What's trending in the US?"* |
 
-> **6 of 8 servers work with zero API keys.** `mcp-everything setup` will only ask for keys when you actually enable a server that needs one.
+> **13 of 18 servers work with zero API keys.** `mcp-everything setup` will only ask for keys when you actually enable a server that needs one.
 
 ---
 
@@ -102,12 +113,48 @@ If you'd rather configure manually, add servers to your `claude_desktop_config.j
 ## CLI Reference
 
 ```bash
+# Setup & management
 mcp-everything setup          # interactive setup wizard
 mcp-everything list           # show all available servers
 mcp-everything add <server>   # add a single server (e.g. mcp-everything add hackernews)
 mcp-everything remove <server># remove a server
 mcp-everything status         # show which servers are currently active
+
+# Dashboard & config
+mcp-everything serve          # open web dashboard at localhost:7337
+mcp-everything export         # export your config as a shareable JSON file (keys excluded)
+mcp-everything import <file>  # import a config shared by someone else
+
+# Tooling
+mcp-everything create <name>  # scaffold a new custom server from a template
+mcp-everything test [server]  # fire live API calls and show pass/fail + response times
+mcp-everything doctor         # full diagnostics: Python, config, API keys, imports
+mcp-everything update         # check PyPI for a newer version
 ```
+
+---
+
+## Web Dashboard
+
+`mcp-everything serve` opens a local web UI at **[localhost:7337](http://localhost:7337)** — no terminal required.
+
+From the dashboard you can:
+- Toggle servers on/off with a single click
+- Enter and save API keys securely (stored in `~/.mcp-everything/.env`, not in your Claude config)
+- Run live connection tests against any server
+- See which servers are active at a glance
+
+---
+
+## API Key Storage
+
+API keys are stored in `~/.mcp-everything/.env` rather than inside `claude_desktop_config.json`. This means:
+
+- **More secure** — keys live in a dedicated directory with clear ownership
+- **Easier to edit** — one plain-text file, not buried in a JSON config
+- **Shareable configs** — `mcp-everything export` produces a key-free JSON anyone can import
+
+The `.env` file is created automatically the first time you add a key (via `setup` or the web dashboard).
 
 ---
 
@@ -224,13 +271,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for full guidelines.
 
 ## Roadmap
 
-- [ ] **Spotify** — now playing, search, control playback
-- [ ] **YouTube** — search videos, fetch transcripts
+- [ ] **Spotify** — now playing, search, playback control
 - [ ] **Wolfram Alpha** — math, science, data queries
 - [ ] **Jira / Linear** — issue tracking
 - [ ] **Slack** — search messages (via MCP)
 - [ ] Single-file installer script (no Python required)
-- [ ] Auto-update via `mcp-everything update`
 
 Have a server you'd love to see? [Open an issue](https://github.com/yourusername/mcp-everything/issues).
 

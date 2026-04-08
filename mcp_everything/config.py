@@ -134,4 +134,106 @@ SERVERS: list[dict] = [
             }
         ],
     },
+    # ── New in v0.2.0 ─────────────────────────────────────────────────────────
+    {
+        "key": "crypto",
+        "module": "crypto",
+        "label": "Crypto (CoinGecko)",
+        "description": "Live prices, trending coins, top market caps",
+        "needs_key": False,
+        "env_vars": [],
+    },
+    {
+        "key": "countries",
+        "module": "countries",
+        "label": "Countries",
+        "description": "Country info, region lists, side-by-side comparisons",
+        "needs_key": False,
+        "env_vars": [],
+    },
+    {
+        "key": "books",
+        "module": "books",
+        "label": "Books (Open Library)",
+        "description": "Search books, look up authors, ISBN lookup, trending",
+        "needs_key": False,
+        "env_vars": [],
+    },
+    {
+        "key": "recipes",
+        "module": "recipes",
+        "label": "Recipes (TheMealDB)",
+        "description": "Search recipes, random meals, browse by category",
+        "needs_key": False,
+        "env_vars": [],
+    },
+    {
+        "key": "dictionary",
+        "module": "dictionary",
+        "label": "Dictionary",
+        "description": "Word definitions, phonetics, synonyms, antonyms",
+        "needs_key": False,
+        "env_vars": [],
+    },
+    {
+        "key": "translate",
+        "module": "translate",
+        "label": "Translate",
+        "description": "Translate text between 60+ languages (MyMemory)",
+        "needs_key": False,
+        "env_vars": [],
+    },
+    {
+        "key": "holidays",
+        "module": "holidays",
+        "label": "Public Holidays",
+        "description": "Public holidays by country, next upcoming holiday",
+        "needs_key": False,
+        "env_vars": [],
+    },
+    {
+        "key": "nasa",
+        "module": "nasa",
+        "label": "NASA",
+        "description": "Astronomy Picture of the Day, Near-Earth Objects, Mars rover photos",
+        "needs_key": True,
+        "env_vars": [
+            {
+                "name": "NASA_API_KEY",
+                "prompt": "NASA API Key",
+                "hint": "Free instant key at api.nasa.gov — no credit card needed. Without a key, DEMO_KEY is used (30 req/hr).",
+                "required": False,
+            }
+        ],
+    },
+    {
+        "key": "movies",
+        "module": "movies",
+        "label": "Movies & TV (TMDB)",
+        "description": "Search movies/TV, trending, top rated, full details",
+        "needs_key": True,
+        "env_vars": [
+            {
+                "name": "TMDB_API_KEY",
+                "prompt": "TMDB API Key",
+                "hint": "Free key at themoviedb.org/settings/api",
+                "required": True,
+            }
+        ],
+    },
+    {
+        "key": "youtube",
+        "module": "youtube",
+        "label": "YouTube",
+        "description": "Search videos, get video stats, view trending",
+        "needs_key": True,
+        "env_vars": [
+            {
+                "name": "YOUTUBE_API_KEY",
+                "prompt": "YouTube Data API v3 Key",
+                "hint": "Free at console.cloud.google.com — enable 'YouTube Data API v3', create an API key",
+                "required": True,
+            }
+        ],
+    },
 ]

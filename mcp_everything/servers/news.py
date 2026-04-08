@@ -8,6 +8,9 @@ Set NEWS_API_KEY in your environment or .env file.
 import os
 import httpx
 from mcp.server.fastmcp import FastMCP
+from mcp_everything.env_utils import load_mcp_env
+
+load_mcp_env()
 
 mcp = FastMCP("news")
 

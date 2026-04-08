@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Lint & import checks
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Syntax check — all Python files
+        run: |
+          python - <<'EOF'
+          import ast, os, sys
+          errors = []
+          for root, dirs, files in os.walk("mcp_everything"):
+              for f in files:
+                  if f.endswith(".py"):
+                      path = os.path.join(root, f)
+                      try:
+                          ast.parse(open(path).read())
+                      except SyntaxError as e:
+                          errors.append(f"{path}: {e}")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"All {len([f for r,d,fs in os.walk('mcp_everything') for f in fs if f.endswith('.py')])} files OK")
+          EOF
+
+      - name: Import check — all servers
+        run: |
+          python - <<'EOF'
+          import sys, importlib
+          servers = [
+              "hackernews", "wikipedia", "arxiv", "weather", "pokedex",
+              "reddit", "crypto", "countries", "books", "recipes",
+              "dictionary", "translate", "holidays", "github", "news",
+              "nasa", "movies", "youtube",
+          ]
+          errors = []
+          for s in servers:
+              try:
+                  importlib.import_module(f"mcp_everything.servers.{s}")
+                  print(f"  ✓ {s}")
+              except Exception as e:
+                  errors.append(f"  ✗ {s}: {e}")
+                  print(errors[-1])
+          if errors:
+              sys.exit(1)
+          print(f"\nAll {len(servers)} servers import cleanly.")
+          EOF
+
+      - name: CLI smoke test
+        run: |
+          mcp-everything list
+          mcp-everything --help
